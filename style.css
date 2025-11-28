@@ -1,0 +1,1359 @@
+:root {
+    --ria-primary: #003f75;
+    --ria-primary-light: #e3f2ff;
+    --ria-accent: #f9a825;
+    --ria-text-main: #111827;
+    --ria-text-muted: #6b7280;
+    --ria-bg-light: #f5f7fb;
+    --ria-card-bg: #ffffff;
+    --ria-border-soft: #e5e7eb;
+    --ria-radius-lg: 18px;
+    --ria-shadow-soft: 0 16px 30px rgba(15, 23, 42, 0.06);
+    --ria-max-width: 1120px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #ffffff;
+    color: var(--ria-text-main);
+    line-height: 1.65;
+    font-size: 16px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Header Logo Layout */
+.ria-logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ria-logo-img {
+    height: 70px;
+    width: auto;
+    object-fit: contain;
+}
+
+.ria-logo-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.ria-logo-text span {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    opacity: 0.85;
+    margin-top: 2px;
+}
+
+/* HEADER */
+
+.ria-header {
+    background: var(--ria-primary);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.35);
+    margin-bottom: 0;
+}
+
+.ria-topbar {
+    max-width: var(--ria-max-width);
+    margin: 0 auto;
+    padding: 6px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.ria-topbar-left span {
+    margin-right: 10px;
+}
+
+.ria-topbar-right a {
+    margin-left: 12px;
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.ria-mainnav {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.ria-mainnav-inner {
+    max-width: var(--ria-max-width);
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.ria-logo {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.ria-logo span {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+.ria-nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 14px;
+}
+
+.ria-nav-links a {
+    opacity: 0.9;
+}
+
+.ria-nav-links a:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+/* PAGE WRAPPER */
+.ria-page-wrap {
+    max-width: var(--ria-max-width);
+    margin: 0 auto;
+    padding: 32px 16px 60px;
+}
+
+/* HERO – UPDATED */
+.ria-hero {
+    position: relative;
+    width: 100%;
+    min-height: 520px;
+    background-image: url("image/homeBanner.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    padding: 60px 40px;
+    border-radius: 24px;
+    box-shadow: var(--ria-shadow-soft);
+    border: 1px solid #dde5f7;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: center;
+    overflow: hidden;
+}
+
+/* subtle gradient overlay so text is readable on top of banner */
+.ria-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+        rgba(0, 63, 117, 0.88) 0%,
+        rgba(0, 63, 117, 0.68) 35%,
+        rgba(0, 63, 117, 0.18) 100%);
+    z-index: 0;
+}
+
+/* ensure children sit above overlay */
+.ria-hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* banner container (if you use separate image inside hero) */
+.ria-hero-banner {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    min-height: auto;
+}
+
+.ria-hero-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background: #f97316;
+}
+
+/* small label inside form card */
+.ria-form-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ria-text-muted);
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.ria-hero-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ria-text-muted);
+    margin-bottom: 8px;
+}
+
+.ria-hero-title {
+    font-size: 34px;
+    line-height: 1.2;
+    font-weight: 750;
+    color: #ffffff; /* better contrast on banner */
+    margin-bottom: 12px;
+}
+
+.ria-hero-subtitle {
+    font-size: 17px;
+    color: #e5e7eb;
+    margin-bottom: 14px;
+}
+
+.ria-hero-text {
+    font-size: 15px;
+    color: #f9fafb;
+    margin-bottom: 18px;
+    max-width: 520px;
+}
+
+.ria-hero-list-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #e5e7eb;
+}
+
+.ria-hero-bullets {
+    list-style: none;
+    font-size: 14px;
+    color: #e5e7eb;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 16px;
+    margin-bottom: 10px;
+}
+
+.ria-hero-bullets li::before {
+    content: "• ";
+    color: var(--ria-accent);
+}
+
+/* LEAD FORM CARD */
+.ria-form-card {
+    background: var(--ria-card-bg);
+    border-radius: 20px;
+    padding: 20px 18px 16px;
+    border: 1px solid var(--ria-border-soft);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+}
+
+.ria-form-title {
+    font-size: 20px;
+    font-weight: 650;
+    text-align: center;
+    margin-bottom: 6px;
+    color: var(--ria-primary);
+}
+
+.ria-form-subtitle {
+    font-size: 13px;
+    text-align: center;
+    color: var(--ria-text-muted);
+    margin-bottom: 14px;
+}
+
+.ria-form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.ria-form-row-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 4px;
+    color: var(--ria-text-main);
+    font-weight: 500;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--ria-border-soft);
+    font-size: 14px;
+    outline: none;
+    background: #f9fafb;
+    transition: border 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--ria-primary);
+    background: #ffffff;
+    box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.08);
+}
+
+.ria-btn-primary {
+    width: 100%;
+    margin-top: 10px;
+    border: none;
+    border-radius: 999px;
+    padding: 11px 12px;
+    background: linear-gradient(135deg, var(--ria-primary), #1d4ed8);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.1s ease;
+}
+
+.ria-btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 18px rgba(37, 99, 235, 0.25);
+    opacity: 0.96;
+}
+
+.ria-form-note {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--ria-text-muted);
+}
+
+.ria-success {
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    background: #ecfdf3;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+}
+
+/* STATS BANNER */
+.ria-stats-banner {
+    margin: 32px 0 40px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 16px 30px rgba(15, 23, 42, 0.25);
+    position: relative;
+}
+
+.ria-stats-banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.ria-stats-banner:hover img {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+.ria-stats-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.ria-stats-banner:hover::after {
+    opacity: 1;
+}
+
+/* GENERIC SECTION STYLES */
+section {
+    margin-bottom: 40px;
+}
+
+.ria-section-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ria-text-muted);
+    margin-bottom: 6px;
+}
+
+.ria-section-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ria-primary);
+    margin-bottom: 10px;
+}
+
+.ria-section-subtitle {
+    font-size: 15px;
+    color: var(--ria-text-muted);
+    max-width: 640px;
+    margin-bottom: 18px;
+}
+
+/* WHY RYAN / LAYOUT */
+.ria-two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: flex-start;
+}
+
+.ria-pill-para {
+    background: var(--ria-bg-light);
+    border-radius: 18px;
+    padding: 14px 14px;
+    font-size: 15px;
+    color: var(--ria-text-main);
+    border: 1px solid #e0e7ff;
+    margin-bottom: 14px;
+}
+
+.ria-pill-para span {
+    color: var(--ria-primary);
+    font-weight: 600;
+}
+
+/* NEW: 5 highlight cards with images */
+.ria-diff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.ria-diff-card {
+    background: #ffffff;
+    border-radius: 18px;
+    border: 1px solid #e5e7eb;
+    padding: 12px 12px 14px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    cursor: default;
+}
+
+.ria-diff-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.12);
+    border-color: #c7d2fe;
+}
+
+.ria-diff-img-wrap {
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    background: #f3f4ff;
+}
+
+.ria-diff-img-wrap img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    display: block;
+}
+
+.ria-diff-title {
+    font-size: 16px;
+    font-weight: 650;
+    margin-bottom: 4px;
+    color: #111827;
+}
+
+.ria-diff-text {
+    font-size: 14px;
+    color: var(--ria-text-muted);
+}
+
+/* RECOGNITIONS & RANKINGS STRIP */
+.ria-recog-section {
+    margin: 40px 0;
+}
+
+.ria-recog-heading {
+    text-align: center;
+    font-size: 20px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #003f75;
+    margin-bottom: 18px;
+}
+
+.ria-recog-strip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ria-recog-track {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    overflow-x: auto;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    scroll-behavior: smooth;
+    padding: 8px 4px;
+}
+
+.ria-recog-track::-webkit-scrollbar {
+    display: none;
+}
+
+.ria-recog-track {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.ria-recog-item {
+    flex: 0 0 auto;
+    width: 120px;
+    max-width: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ria-recog-item img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* arrows */
+.ria-recog-arrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    color: #003f75;
+    transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ria-recog-arrow:hover {
+    background: #e5f0ff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 12px rgba(15, 23, 42, 0.2);
+}
+
+/* SECTION WRAPPER */
+.ria-highlights-section {
+    margin-top: 40px;
+}
+
+/* SLIDER CONTAINER – OLDER HIGHLIGHTS */
+.highlights-slider-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    overflow: hidden;
+    padding: 10px 0;
+}
+
+/* SLIDER TRACK */
+.highlights-slider {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 10px;
+}
+
+.highlights-slider::-webkit-scrollbar {
+    display: none;
+}
+
+/* CARD DESIGN */
+.highlight-card {
+    min-width: 260px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.highlight-card:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 16px 38px rgba(15, 23, 42, 0.18);
+}
+
+.highlight-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.highlight-card h3 {
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    text-align: center;
+}
+
+/* BUTTONS */
+.slider-btn {
+    background: var(--ria-primary);
+    color: #fff;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    position: absolute;
+    z-index: 10;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: 0.2s ease;
+}
+
+.slider-btn:hover {
+    background: #1d4ed8;
+    transform: scale(1.1) translateY(-50%);
+}
+
+.prev {
+    left: -5px;
+}
+
+.next {
+    right: -5px;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .highlight-card {
+        min-width: 210px;
+    }
+
+    .highlight-card img {
+        height: 130px;
+    }
+}
+
+/* SIDE CARD */
+.ria-side-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 14px 14px 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+    font-size: 14px;
+    color: var(--ria-text-muted);
+}
+
+.ria-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    margin-bottom: 4px;
+}
+
+.ria-chip {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px dashed #d1d5db;
+    background: #f9fafb;
+    color: var(--ria-text-muted);
+}
+
+/* BULLET LISTS */
+.ria-bullet-list {
+    list-style: none;
+    font-size: 14px;
+    color: var(--ria-text-muted);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+}
+
+.ria-bullet-list li::before {
+    content: "✓ ";
+    color: #16a34a;
+    font-weight: 700;
+}
+
+.ria-bullet-list-wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* LINK BUTTONS */
+.ria-link-row {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.ria-link-button {
+    /* display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--ria-border-soft);
+    background: #ffffff;
+    font-size: 14px;
+    color: var(--ria-primary); */
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--ria-border-soft);
+    background: #ffffff;
+    font-size: 14px;
+    color: var(--ria-primary);
+    transition: background 0.2s ease, color 0.2s ease,
+                box-shadow 0.2s ease, transform 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.ria-link-button:hover {
+    background: var(--ria-primary);
+    color: #ffffff;
+    border-color: var(--ria-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.18);
+}
+/* FACILITIES SUMMARY BLOCK */
+.ria-facilities-summary {
+    border-radius: 22px;
+    padding: 18px 16px;
+    background: var(--ria-bg-light);
+    border: 1px solid #e0e7ff;
+}
+
+.ria-facilities-summary-label {
+    font-size: 14px;
+    color: var(--ria-text-muted);
+    margin-bottom: 10px;
+}
+
+/* FEE INFO CARD */
+.ria-fee-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    padding: 18px 16px;
+    background: linear-gradient(135deg, #0f172a, #1f2937);
+    color: #f9fafb;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border: 1px solid transparent;
+}
+
+.ria-fee-card:hover {
+    box-shadow: 0 18px 38px rgba(15, 23, 42, 0.18);
+    border-color: var(--ria-primary);
+}
+
+.ria-fee-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+    radial-gradient(circle at 20% 20%, rgba(248, 250, 252, 0.11) 0, transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(248, 250, 252, 0.08) 0, transparent 55%);
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.ria-fee-left,
+.ria-fee-right {
+    position: relative;
+    z-index: 1;
+}
+
+.ria-fee-title {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.ria-fee-text {
+    font-size: 14px;
+    color: #e5e7eb;
+}
+
+.ria-fee-blur {
+    margin-top: 8px;
+    font-size: 12px;
+    opacity: 0.8;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(3px);
+    display: inline-block;
+}
+
+.ria-btn-outline-light {
+    border-radius: 999px;
+    padding: 9px 18px;
+    border: 1px solid rgba(248, 250, 252, 0.7);
+    background: rgba(15, 23, 42, 0.18);
+    color: #f9fafb;
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.ria-btn-outline-light:hover {
+    background: rgba(15, 23, 42, 0.32);
+}
+
+/* FAQ */
+.ria-faq-wrap {
+    border-radius: 20px;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    padding: 16px 14px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.03);
+}
+
+details {
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    background: #f9fafb;
+    font-size: 14px;
+}
+
+details[open] {
+    background: #edf2ff;
+    border: 1px solid #c7d2fe;
+}
+
+summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-weight: 600;
+    color: var(--ria-text-main);
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+.ria-faq-answer {
+    padding-top: 6px;
+    font-size: 13px;
+    color: var(--ria-text-muted);
+}
+
+.ria-faq-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+    color: var(--ria-primary);
+}
+
+/* ADMISSION STEPS GRID */
+.ria-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* STEP CARD */
+.ria-step-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 18px 20px;
+    transition: all 0.35s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+/* HOVER ANIMATION */
+.ria-step-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 18px 38px rgba(15, 23, 42, 0.18);
+    border-color: var(--ria-primary);
+    background: #f8fbff;
+}
+
+/* FADE LIGHT EFFECT */
+.ria-step-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.35);
+    transform: skewX(-25deg);
+    transition: 0.6s ease;
+}
+
+.ria-step-card:hover::after {
+    left: 180%;
+}
+
+/* STEP NUMBER */
+.ria-step-number {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: var(--ria-primary-light);
+    color: var(--ria-primary);
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    transition: all 0.35s ease;
+}
+
+/* STEP NUMBER HOVER */
+.ria-step-card:hover .ria-step-number {
+    background: var(--ria-primary);
+    color: #fff;
+    transform: scale(1.12) rotate(6deg);
+}
+
+/* TITLE */
+.ria-step-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #111827;
+    transition: all 0.35s ease;
+}
+
+/* TITLE HOVER */
+.ria-step-card:hover .ria-step-title {
+    color: var(--ria-primary);
+    transform: translateX(3px);
+}
+
+/* STEP TEXT */
+.ria-step-text {
+    font-size: 14px;
+    color: var(--ria-text-muted);
+    line-height: 1.5;
+    transition: all 0.35s ease;
+}
+
+/* TEXT HOVER */
+.ria-step-card:hover .ria-step-text {
+    color: #374151;
+}
+
+/* FINAL CTA */
+.ria-cta {
+    margin-top: 20px;
+    padding: 18px 16px;
+    border-radius: 20px;
+    background: var(--ria-bg-light);
+    border: 1px solid #e0e7ff;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: flex-start;
+}
+
+.ria-cta-heading {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--ria-primary);
+}
+
+.ria-cta-text {
+    font-size: 15px;
+    color: var(--ria-text-muted);
+    margin-bottom: 8px;
+}
+
+.ria-cta-branches {
+    font-size: 14px;
+    color: var(--ria-text-main);
+}
+
+.ria-branch {
+    margin-top: 8px;
+}
+
+.ria-branch-title {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.ria-branch-link {
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+.ria-branch-link a {
+    color: var(--ria-primary);
+    text-decoration: underline;
+}
+
+.ria-cta-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.ria-btn-cta {
+    border-radius: 999px;
+    padding: 9px 16px;
+    border: none;
+    background: linear-gradient(135deg, var(--ria-accent), #f97316);
+    color: #111827;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ria-btn-cta:hover {
+    opacity: 0.95;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 18px rgba(249, 115, 22, 0.25);
+}
+
+.ria-cta-phone {
+    font-size: 13px;
+    color: var(--ria-text-muted);
+}
+
+/* CAMPUS HIGHLIGHTS SECTION – NEW THEME */
+.ria-highlights-section {
+    margin-top: 40px;
+}
+
+.ria-highlights-header {
+    margin-bottom: 18px;
+}
+
+/* Slider wrapper (arrows + track) */
+.ria-highlights-slider-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Track – horizontal scroll */
+.ria-highlights-track {
+    flex: 1;
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 8px 4px;
+}
+
+.ria-highlights-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* Cards – refreshed 4th theme look */
+.ria-highlight-card {
+    flex: 0 0 230px;
+    background: linear-gradient(145deg, #ffffff 0%, #e3f2ff 40%, #fef9c3 100%);
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #d1e3ff;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.10);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.ria-highlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 0% 0%, rgba(249, 168, 37, 0.18), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+}
+
+.ria-highlight-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.18);
+    border-color: #93c5fd;
+}
+
+.ria-highlight-card:hover::before {
+    opacity: 1;
+}
+
+.ria-highlight-img-wrap {
+    width: 100%;
+    overflow: hidden;
+}
+
+.ria-highlight-img-wrap img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.ria-highlight-card:hover .ria-highlight-img-wrap img {
+    transform: scale(1.06);
+}
+
+.ria-highlight-title {
+    padding: 10px 12px 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    text-align: center;
+}
+
+/* Arrows */
+.ria-highlights-arrow {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: none;
+    background: var(--ria-primary);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ria-highlights-arrow:hover {
+    background: #1d4ed8;
+    transform: scale(1.05);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.25);
+}
+
+/* Dots under slider */
+.ria-highlights-dots {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.ria-highlights-dots .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #d1d5db;
+}
+
+.ria-highlights-dots .dot.active {
+    background: #2563eb;
+}
+
+/* FACILITIES IMAGE GALLERY */
+.ria-facilities-gallery {
+    margin-bottom: 40px;
+}
+
+.ria-facilities-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.ria-facility-card-img {
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    border: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+}
+
+.ria-facility-card-img:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.22);
+}
+
+/* Image hover zoom */
+.ria-facility-card-img img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.ria-facility-card-img:hover img {
+    transform: scale(1.08);
+}
+
+/* Caption text */
+.ria-facility-caption {
+    padding: 14px 16px 16px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    color: #0f172a;
+    transition: color 0.2s ease;
+}
+
+.ria-facility-card-img:hover .ria-facility-caption {
+    color: #003f75;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .ria-mainnav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ria-hero {
+        grid-template-columns: 1fr;
+        min-height: 460px;
+        padding: 40px 24px;
+    }
+
+    .ria-two-col {
+        grid-template-columns: 1fr;
+    }
+
+    .ria-bullet-list {
+        grid-template-columns: 1fr;
+    }
+
+    .ria-cta {
+        grid-template-columns: 1fr;
+    }
+
+    .ria-steps-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ria-hero-banner {
+        min-height: 220px;
+    }
+}
+
+@media (max-width: 900px) {
+    .ria-facilities-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ria-hero {
+        min-height: 420px;
+        padding: 36px 20px;
+    }
+}
+
+@media (max-width: 700px) {
+    .ria-steps-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .ria-page-wrap {
+        max-width: var(--ria-max-width);
+        margin: 0 auto;
+        padding: 20px 12px 40px;
+    }
+
+    .ria-recog-item {
+        width: 100px;
+        max-width: 100px;
+    }
+
+    .ria-hero {
+        min-height: 380px;
+        padding: 24px 18px;
+        border-radius: 18px;
+    }
+
+    .ria-facilities-gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ria-facility-card-img img {
+        height: 180px;
+    }
+
+    .ria-highlight-card {
+        flex-basis: 210px;
+    }
+
+    .ria-highlight-img-wrap img {
+        height: 130px;
+    }
+
+    .ria-highlights-arrow {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+    }
+}
